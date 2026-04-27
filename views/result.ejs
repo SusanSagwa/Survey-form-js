@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Survey Form — Results</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f0e8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      border: 2px solid #1a1a1a;
+      border-radius: 4px;
+      padding: 2.5rem 3rem;
+      width: 420px;
+      box-shadow: 6px 6px 0 #1a1a1a;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+      text-decoration: underline;
+    }
+
+    .result-row {
+      font-size: 0.95rem;
+      color: #1a1a1a;
+      margin-bottom: 0.65rem;
+      line-height: 1.5;
+    }
+
+    .result-row span {
+      font-weight: 500;
+    }
+
+    .go-back-row {
+      text-align: right;
+      margin-top: 2rem;
+    }
+
+    a.go-back {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: #1a6aff;
+      color: #fff;
+      border: 2px solid #1a1a1a;
+      border-radius: 2px;
+      padding: 0.5rem 1.5rem;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 3px 3px 0 #1a1a1a;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    a.go-back:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #1a1a1a;
+    }
+
+    a.go-back:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #1a1a1a;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Submitted Information</h1>
+
+    <div class="result-row"><span>Name:</span> <%= formData.name %></div>
+    <div class="result-row"><span>Location:</span> <%= formData.location %></div>
+    <div class="result-row"><span>Favorite Language:</span> <%= formData.language %></div>
+    <div class="result-row"><span>Comment:</span> <%= formData.comment || '(none)' %></div>
+
+    <div class="go-back-row">
+      <a href="/" class="go-back">Go Back</a>
+    </div>
+  </div>
+</body>
+</html>
